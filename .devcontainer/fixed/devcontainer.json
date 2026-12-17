@@ -1,0 +1,18 @@
+{
+  "name": "RStudio Server (fixed Codespaces connectivity)",
+  "build": {
+    "dockerfile": "../Dockerfile",
+    "context": "..",
+    "target": "fixed"
+  },
+  "postStartCommand": {
+    "rstudio-start": "sudo rstudio-server start",
+    "caddy-start": "caddy start --config /etc/caddy/Caddyfile"
+  },
+  "forwardPorts": [8788],
+  "portsAttributes": {
+    "8788": {
+      "label": "RStudio IDE (Caddy Proxy)"
+    }
+  }
+}
