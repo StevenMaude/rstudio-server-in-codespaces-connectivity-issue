@@ -1,0 +1,17 @@
+{
+  "name": "RStudio Server (broken Codespaces connectivity)",
+  "build": {
+    "dockerfile": "../Dockerfile",
+    "context": "..",
+    "target": "broken"
+  },
+  "postStartCommand": {
+    "rstudio-start": "sudo rstudio-server start"
+  },
+  "forwardPorts": [8787],
+  "portsAttributes": {
+    "8787": {
+      "label": "RStudio IDE"
+    }
+  }
+}
